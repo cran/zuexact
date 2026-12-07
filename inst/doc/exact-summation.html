@@ -352,10 +352,10 @@ long doubles, it is an ordinary double. So the same call gives different
 answers on different machines:</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">1e16</span>, <span class="dv">1</span>, <span class="sc">-</span><span class="fl">1e16</span>)</span>
 <span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a><span class="fu">sum</span>(x) <span class="co"># 1 with 80-bit long doubles, 0 without</span></span>
-<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a><span class="co">#&gt; [1] 0</span></span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a><span class="co">#&gt; [1] 1</span></span>
 <span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a><span class="fu">capabilities</span>(<span class="st">&quot;long.double&quot;</span>)</span>
 <span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a><span class="co">#&gt; long.double </span></span>
-<span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a><span class="co">#&gt;       FALSE</span></span></code></pre></div>
+<span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a><span class="co">#&gt;        TRUE</span></span></code></pre></div>
 <p>Neither kind of accumulator gets this one right:</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="fu">sum</span>(<span class="fu">c</span>(<span class="fl">1e20</span>, <span class="dv">1</span>, <span class="sc">-</span><span class="fl">1e20</span>))</span>
 <span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a><span class="co">#&gt; [1] 0</span></span></code></pre></div>
@@ -384,7 +384,7 @@ a half times <code>sum()</code>.</p>
 <p>Means divide the exact sum by the count, with one rounding:</p>
 <div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a>z <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">1e15</span>, <span class="sc">-</span><span class="fl">1e15</span>, <span class="fl">0.1</span>)</span>
 <span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a><span class="fu">mean</span>(z)</span>
-<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a><span class="co">#&gt; [1] 0.05555556</span></span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a><span class="co">#&gt; [1] 0.03333876</span></span>
 <span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a><span class="fu">xsum_mean</span>(z)</span>
 <span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a><span class="co">#&gt; [1] 0.03333333</span></span></code></pre></div>
 <p>Dot products include the rounding error of each product, computed

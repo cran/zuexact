@@ -1,6 +1,6 @@
 Package: zuexact
 Title: Exactly Rounded Sums, Means and Dot Products
-Version: 0.1.0
+Version: 0.2.0
 Authors@R: c(
     person("Pedro", "Baltazar", , "pedrobtz@gmail.com",
            role = c("aut", "cre", "cph")),
@@ -26,12 +26,12 @@ VignetteBuilder: knitr
 Config/testthat/edition: 3
 Encoding: UTF-8
 Language: en-GB
-Config/roxygen2/version: 8.1.0
+Config/roxygen2/version: 8.1.1
 SystemRequirements: C99
 NeedsCompilation: yes
-Packaged: 2026-10-13 22:05:27 UTC; pbtz
+Packaged: 2026-12-07 21:31:27 UTC; pbtz
 Author: Pedro Baltazar [aut, cre, cph],
   Radford M. Neal [cph] (Author of the vendored 'xsum' library)
 Maintainer: Pedro Baltazar <pedrobtz@gmail.com>
 Repository: CRAN
-Date/Publication: 2026-10-22 11:20:02 UTC
+Date/Publication: 2026-12-07 23:20:02 UTC
